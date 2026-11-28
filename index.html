@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sigilia — Creator content, cleared before it's filmed</title>
+  <meta name="description" content="Compliance approves claims once. Creators record only approved lines. Every video ships with proof.">
+  <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="#" class="brand" aria-label="Sigilia home">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" class="seal"/></svg>
+        <span>Sigilia</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#proof">Audit trail</a>
+        <a href="#why">Why Sigilia</a>
+      </nav>
+      <div class="nav__actions">
+        <a href="#" class="link-quiet">Log in</a>
+        <a href="#demo" class="btn btn--ink btn--sm">Book a demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="hero__title reveal">Creator content,<br>cleared <em>before</em> it's filmed.</h1>
+        <p class="hero__sub reveal">Compliance approves claims once. Creators record only approved lines. Every video ships with proof.</p>
+
+        <form class="capture reveal" id="demo" data-form>
+          <label for="email" class="sr-only">Work email</label>
+          <input id="email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <button type="submit" class="btn btn--ink">Book a demo</button>
+        </form>
+        <p class="capture__note reveal" data-form-note>For fintech, insurance, health and wellness brands.</p>
+
+        <div class="stage reveal" aria-hidden="true">
+          <div class="phone" data-depth="0.06">
+            <div class="phone__bar">
+              <span class="rec"><i></i>REC 00:07</span>
+              <span class="mono muted">Take 2 of 4</span>
+            </div>
+            <div class="prompter">
+              <div class="line line--done">
+                <span class="tag">Hook · your words</span>
+                <p>Okay, I finally figured out where my savings were going.</p>
+              </div>
+              <div class="line line--live">
+                <span class="tag tag--lock">
+                  <svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none"/></svg>
+                  Locked claim · v3
+                </span>
+                <p>Fernway members can earn up to 4.1% APY on their savings balance.</p>
+                <div class="progress"><span></span></div>
+              </div>
+              <div class="line line--next">
+                <span class="tag tag--lock">
+                  <svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none"/></svg>
+                  Disclosure
+                </span>
+                <p>Rates are variable. Paid partnership with Fernway.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--audit" data-depth="-0.1">
+            <div class="card__head">
+              <span class="mono">Audit record</span>
+              <span class="pill pill--ok">Cleared</span>
+            </div>
+            <dl class="rows">
+              <div><dt>Claim</dt><dd>APY statement · v3</dd></div>
+              <div><dt>Approved by</dt><dd>M. Chen, Compliance</dd></div>
+              <div><dt>Transcript match</dt><dd class="ok">100%</dd></div>
+              <div><dt>Recorded</dt><dd>Nov 28, 10:42</dd></div>
+            </dl>
+            <div class="card__foot mono">SG-0418 · sha256 9f2c…e71a</div>
+          </div>
+
+          <div class="card card--blocked" data-depth="-0.16">
+            <span class="x">×</span>
+            <div>
+              <p class="card__title">Unapproved line blocked</p>
+              <p class="muted small">"Guaranteed returns" isn't in the approved library.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap band__inner">
+        <p class="muted">Built for teams where every claim needs sign-off</p>
+        <ul class="chips">
+          <li>Fintech</li><li>Insurance</li><li>Digital health</li><li>Supplements</li><li>Wealth</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Approve once. <span class="muted">Ship hundreds.</span></h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__n mono">01</span>
+            <h3>Approve</h3>
+            <p>Compliance signs off on a library of short script modules: claims, disclosures, calls to action.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n mono">02</span>
+            <h3>Record</h3>
+            <p>Creators film on their phone with a teleprompter that only shows approved lines. Hooks stay in their own words.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n mono">03</span>
+            <h3>Ship</h3>
+            <p>Every take is checked against the approved text, edited automatically, and delivered with its audit record.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="why">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">Why Sigilia</p>
+          <h2>Review tools find the problem.<br><span class="muted">Sigilia prevents it.</span></h2>
+        </div>
+        <div class="compare reveal">
+          <div class="compare__col">
+            <p class="compare__label mono">After the fact</p>
+            <ul>
+              <li>Creator films whatever they want</li>
+              <li>Legal reviews every finished video</li>
+              <li>Rejected takes get reshot</li>
+              <li>Approvals live in email threads</li>
+            </ul>
+          </div>
+          <div class="compare__col compare__col--us">
+            <p class="compare__label mono">Before the take</p>
+            <ul>
+              <li>Creator can only read approved claims</li>
+              <li>Legal reviews each module once</li>
+              <li>Mismatches are caught while recording</li>
+              <li>Every video carries its own proof</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proof">
+      <div class="wrap split">
+        <div class="split__copy reveal">
+          <p class="eyebrow">Audit trail</p>
+          <h2>Proof, attached to every video.</h2>
+          <p class="lead">Which claims it contains, who approved them, who recorded it, and whether the words matched. Exported in one click when the regulator asks.</p>
+          <ul class="ticks">
+            <li>Versioned approvals, never overwritten</li>
+            <li>Word-level transcript match on every locked line</li>
+            <li>Append-only log, export to PDF or CSV</li>
+          </ul>
+        </div>
+        <div class="ledger reveal" aria-hidden="true">
+          <div class="ledger__head mono"><span>Event</span><span>By</span><span>Time</span></div>
+          <div class="ledger__row"><span><b class="d d--ink"></b>Module v3 approved</span><span>M. Chen</span><span class="mono">09:14</span></div>
+          <div class="ledger__row"><span><b class="d"></b>Campaign published</span><span>A. Ruiz</span><span class="mono">09:20</span></div>
+          <div class="ledger__row"><span><b class="d"></b>Take recorded</span><span>@jordanmakes</span><span class="mono">10:42</span></div>
+          <div class="ledger__row"><span><b class="d d--ok"></b>Transcript matched · 100%</span><span>System</span><span class="mono">10:42</span></div>
+          <div class="ledger__row"><span><b class="d d--seal"></b>Video cleared</span><span>System</span><span class="mono">10:44</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap cta__inner reveal">
+        <svg class="cta__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="12" cy="12" r="4.5" class="seal"/></svg>
+        <h2>Run creator content at the<br>speed of compliance.</h2>
+        <a href="#demo" class="btn btn--ink">Book a demo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a href="#" class="brand brand--sm" aria-label="Sigilia home">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" class="seal"/></svg>
+        <span>Sigilia</span>
+      </a>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#">Security</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+      </nav>
+      <p class="muted small">© 2026 Sigilia</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
