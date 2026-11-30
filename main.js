@@ -1,4 +1,27 @@
+/* Booking link used by every "Book a pilot" and "Book a call" button.
+   Paste your Calendly, Cal.com or similar URL here. While it's empty,
+   the buttons jump to the final call-to-action section. */
+const BOOKING_URL = '';
+
+/* Email for "Contact" and the creator "Apply" links. While it's empty those
+   links are hidden so the page never shows a dead link. */
+const CONTACT_EMAIL = '';
+
+document.querySelectorAll('[data-contact]').forEach((a) => {
+  if (CONTACT_EMAIL) a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(a.dataset.contact)}`;
+  else (a.closest('.hero__note') || a).hidden = true;
+});
+
+if (BOOKING_URL) {
+  document.querySelectorAll('[data-book]').forEach((a) => {
+    a.href = BOOKING_URL;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+}
+
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ── Bubble nav: grows out of the logo, then floats; hides on fast scroll down ── */
@@ -35,71 +58,62 @@ function splitWords(el, cls) {
   el.replaceChildren(...out);
   return [...el.querySelectorAll('.' + cls)];
 }
-document.querySelectorAll('[data-split]').forEach((el) => {
-  splitWords(el, 'w').forEach((w, i) => w.style.setProperty('--i', i));
-});
+if (!reduce) {
+  document.querySelectorAll('[data-split]').forEach((el) => {
+    splitWords(el, 'w').forEach((w, i) => w.style.setProperty('--i', i));
+  });
+}
 
 /* ── Scroll reveals, staggered among siblings ── */
-const io = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-}, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+const targets = document.querySelectorAll('.reveal, [data-inview]');
 document.querySelectorAll('.reveal').forEach((el) => {
   const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-  el.style.setProperty('--rd', `${sibs.indexOf(el) * 0.12}s`);
-  io.observe(el);
+  el.style.setProperty('--rd', `${Math.min(sibs.indexOf(el), 4) * 0.1}s`);
 });
-document.querySelectorAll('[data-inview]').forEach((el) => io.observe(el));
+if (reduce || !('IntersectionObserver' in window)) {
+  targets.forEach((el) => el.classList.add('is-in'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  targets.forEach((el) => io.observe(el));
+}
 
 /* ── Marquees: duplicate contents so the loop is seamless ── */
 document.querySelectorAll('[data-marquee], [data-wall]').forEach((el) => { el.innerHTML += el.innerHTML; });
 
-/* ── Stats: count toward their value when the band scrolls into view ── */
-const countIO = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    countIO.unobserve(e.target);
-    e.target.querySelectorAll('[data-count]').forEach((el) => {
-      const to = +el.dataset.count, from = +(el.dataset.from || 0);
-      if (reduce) { el.textContent = to; return; }
-      const t0 = performance.now(), dur = 1800;
-      const step = (t) => {
-        const p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 4);
-        el.textContent = Math.round(from + (to - from) * k);
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }
-}, { threshold: 0.4 });
-document.querySelectorAll('.stats').forEach((el) => countIO.observe(el));
-
 /* ── Statement: words fill in as you scroll through it ── */
 const fill = document.querySelector('[data-fill]');
-const fillWords = splitWords(fill, 'fw');
-fillWords.forEach((w) => { if (/^(Sigilia|posted)/.test(w.textContent)) w.classList.add('key'); });
-function updateFill() {
-  const r = fill.getBoundingClientRect();
-  const vh = window.innerHeight;
-  const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-  const n = Math.round(p * fillWords.length);
-  fillWords.forEach((w, i) => w.classList.toggle('on', i < n));
+if (fill) {
+  const fillWords = splitWords(fill, 'fw');
+  fillWords.forEach((w) => { if (/^views/.test(w.textContent)) w.classList.add('key'); });
+  const updateFill = () => {
+    const r = fill.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    const n = Math.round(p * fillWords.length);
+    fillWords.forEach((w, i) => w.classList.toggle('on', i < n));
+  };
+  if (reduce) fillWords.forEach((w) => w.classList.add('on'));
+  else { updateFill(); window.addEventListener('scroll', updateFill, { passive: true }); }
 }
-if (reduce) fillWords.forEach((w) => w.classList.add('on'));
-else { updateFill(); window.addEventListener('scroll', updateFill, { passive: true }); }
 
-/* ── Hero stage: eased 3D tilt toward the cursor + per-layer scroll parallax ── */
+/* ── Hero stage: eased 3D tilt toward the cursor + per-layer scroll parallax.
+      The loop only runs while the stage is on screen. ── */
 const stage = document.querySelector('[data-tilt]');
-const layers = [...document.querySelectorAll('[data-depth]')].map((el) => ({ el, d: parseFloat(el.dataset.depth), y: 0 }));
-const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
-if (!reduce && window.matchMedia('(pointer: fine)').matches) {
-  window.addEventListener('mousemove', (e) => {
-    const r = stage.getBoundingClientRect();
-    tilt.tx = ((e.clientY - (r.top + r.height / 2)) / window.innerHeight) * -7;
-    tilt.ty = ((e.clientX - (r.left + r.width / 2)) / window.innerWidth) * 9;
-  });
-}
-if (!reduce) {
+if (stage && !reduce) {
+  const layers = [...stage.querySelectorAll('[data-depth]')].map((el) => ({ el, d: parseFloat(el.dataset.depth), y: 0 }));
+  const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+  let visible = false, running = false;
+  if (finePointer) {
+    window.addEventListener('mousemove', (e) => {
+      const r = stage.getBoundingClientRect();
+      tilt.tx = ((e.clientY - (r.top + r.height / 2)) / window.innerHeight) * -7;
+      tilt.ty = ((e.clientX - (r.left + r.width / 2)) / window.innerWidth) * 9;
+    }, { passive: true });
+  }
   const frame = () => {
+    if (!visible) { running = false; return; }
     tilt.x += (tilt.tx - tilt.x) * 0.06;
     tilt.y += (tilt.ty - tilt.y) * 0.06;
     stage.style.transform = `rotateX(${tilt.x.toFixed(3)}deg) rotateY(${tilt.y.toFixed(3)}deg)`;
@@ -110,20 +124,25 @@ if (!reduce) {
     }
     requestAnimationFrame(frame);
   };
-  requestAnimationFrame(frame);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !running) { running = true; requestAnimationFrame(frame); }
+  }).observe(stage);
 }
 
 /* ── Spotlight that follows the cursor on cards ── */
-document.querySelectorAll('.spot').forEach((el) => {
-  el.addEventListener('mousemove', (e) => {
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+if (finePointer) {
+  document.querySelectorAll('.spot').forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
   });
-});
+}
 
 /* ── Magnetic buttons ── */
-if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+if (!reduce && finePointer) {
   document.querySelectorAll('[data-magnetic]').forEach((b) => {
     b.addEventListener('mousemove', (e) => {
       const r = b.getBoundingClientRect();
@@ -133,17 +152,15 @@ if (!reduce && window.matchMedia('(pointer: fine)').matches) {
   });
 }
 
-/* ── Live teleprompter demo ── */
-const track = document.querySelector('[data-track]');
+/* ── Hero demo: creator reads 3 clips, then edit, QA, coach review, posted ── */
+const $ = (s) => document.querySelector(s);
+const track = $('[data-track]');
 const lines = [...document.querySelectorAll('[data-line]')];
 const lineWords = lines.map((l) => splitWords(l.querySelector('[data-words]'), 'wd'));
-const $ = (s) => document.querySelector(s);
 const timerEl = $('[data-timer]'), takeEl = $('[data-take]'), statusEl = $('[data-status]');
-const clipsEl = $('[data-clips]'), meterEl = $('[data-meter]'), noiseEl = $('[data-noise]'), cutEl = $('[data-cut]');
-const stampEl = $('[data-stamp]'), toastEl = $('[data-blocked]');
+const clipsEl = $('[data-clips]'), meterEl = $('[data-meter]'), qaEl = $('[data-qa]'), reviewEl = $('[data-review]');
+const stampEl = $('[data-stamp]'), toastEl = $('[data-toast]');
 
-let seconds = 0;
-const fmt = (s) => `00:${String(s).padStart(2, '0')}`;
 function focusLine(i) {
   lines.forEach((l, j) => { l.classList.toggle('is-active', j === i); l.classList.toggle('is-done', j < i); });
   track.style.transform = `translateY(${-lines[i].offsetTop + lines[0].offsetTop}px)`;
@@ -154,32 +171,27 @@ function setClips(n) {
   clipsEl.classList.toggle('is-ok', n === 3);
 }
 function setStatus(state) {
-  statusEl.classList.toggle('is-edit', state === 'edit');
+  statusEl.classList.toggle('is-edit', state === 'edit' || state === 'review');
   statusEl.classList.toggle('is-ok', state === 'live');
-  statusEl.querySelector('em').textContent = { rec: 'Recording', edit: 'Editing', live: 'Posted' }[state];
+  statusEl.querySelector('em').textContent = { rec: 'Recording', edit: 'Editing', review: 'In review', live: 'Posted' }[state];
 }
-function setEdits(done) {
-  noiseEl.textContent = done ? 'Removed' : '—';
-  cutEl.textContent = done ? '4.2s trimmed' : '—';
-  noiseEl.classList.toggle('is-ok', done);
-  cutEl.classList.toggle('is-ok', done);
+function setCheck(el, done, text) {
+  el.textContent = done ? text : 'Pending';
+  el.classList.toggle('is-ok', done);
 }
-async function readLine(i, onWord) {
+async function readLine(i) {
   focusLine(i);
-  await sleep(700);
-  for (let k = 0; k < lineWords[i].length; k++) {
-    lineWords[i][k].classList.add('on');
-    onWord?.(k + 1, lineWords[i].length);
-    await sleep(210);
-  }
-  await sleep(500);
+  await sleep(650);
+  for (const w of lineWords[i]) { w.classList.add('on'); await sleep(200); }
+  await sleep(450);
 }
 async function demo() {
-  setInterval(() => { seconds = (seconds + 1) % 60; timerEl.textContent = fmt(seconds); }, 1000);
-  await sleep(1900);
+  let seconds = 0;
+  setInterval(() => { seconds = (seconds + 1) % 60; timerEl.textContent = `00:${String(seconds).padStart(2, '0')}`; }, 1000);
+  await sleep(1200);
   for (;;) {
     lineWords.flat().forEach((w) => w.classList.remove('on'));
-    setStatus('rec'); setClips(0); setEdits(false);
+    setStatus('rec'); setClips(0); setCheck(qaEl, false); setCheck(reviewEl, false);
     stampEl.classList.remove('is-on');
 
     for (let i = 0; i < 3; i++) {
@@ -189,8 +201,11 @@ async function demo() {
     }
 
     setStatus('edit');
-    await sleep(1300);
-    setEdits(true);
+    await sleep(1100);
+    setCheck(qaEl, true, 'Passed');
+    setStatus('review');
+    await sleep(900);
+    setCheck(reviewEl, true, 'Approved');
     toastEl.classList.add('is-on');
     await sleep(2000);
     toastEl.classList.remove('is-on');
@@ -201,34 +216,7 @@ async function demo() {
 }
 if (reduce) {
   lineWords.flat().forEach((w) => w.classList.add('on'));
-  focusLine(1); setClips(3); setEdits(true); setStatus('live');
+  focusLine(1); setClips(3); setCheck(qaEl, true, 'Passed'); setCheck(reviewEl, true, 'Approved'); setStatus('live');
 } else {
   demo();
 }
-
-/* ── Demo form ──
-   Not connected yet: set FORM_ENDPOINT to a form service URL (Formspree,
-   Basin, your own API) to receive submissions. */
-const FORM_ENDPOINT = '';
-const form = document.querySelector('[data-form]');
-const note = document.querySelector('[data-form-note]');
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!form.email.checkValidity()) { form.email.reportValidity(); return; }
-  if (FORM_ENDPOINT) {
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email: form.email.value.trim() }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-    } catch {
-      note.textContent = 'Something went wrong. Please try again.';
-      return;
-    }
-  }
-  form.reset();
-  note.textContent = "Thanks — we'll be in touch within a day.";
-  note.classList.add('is-done');
-});
