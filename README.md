@@ -1,7 +1,7 @@
 # Sigilia
 
 UGC that actually gets views, without the agency bloat. We script, film, edit and post
-high-volume UGC for consumer apps across our own network of managed accounts.
+high-volume UGC for consumer apps.
 
 ## Landing page
 
@@ -25,7 +25,8 @@ example video wall, Reporting, Pricing (2-week pilot, then monthly retainer), Pr
 
 ### Copy rules
 
-- Say "network of managed accounts". Never mention phone farms, bots or anything implying fake engagement.
+- Keep posting simple: "we post". Don't describe the accounts videos go out on, and never imply fake engagement.
+- No client results on the page until clients have signed off on them.
 - Never mention creator pay or that creators are paid less.
 - We track views, CPM, retention and clicks. Never claim we guarantee conversions.
 - No fake testimonials, client logos or invented stats. Wrap anything unconfirmed in
@@ -42,14 +43,15 @@ These are offer terms, not track-record claims. Keep them consistent with each o
 - 7 days from brief to first post (numbers band and the Problem section).
 - Dashboard refreshed daily.
 
+### Contact
+
+- Booking: `BOOKING_URL` in `main.js` (Calendly). Every "Book a pilot" and "Book a call" button opens it in a new tab.
+- Text: 647 862 9699, linked with `sms:+16478629699` in the hero note (creators), the final section and the footer.
+  Search `index.html` for `sms:` to change it.
+
 ### Still to add
 
-- `BOOKING_URL` in `main.js`: your Calendly or Cal.com link. Until it's set, every
-  "Book a pilot" and "Book a call" button scrolls to the final section and goes no further.
-- `CONTACT_EMAIL` in `main.js`: turns on the "Contact" and creator "Apply" links
-  (they open an email with the subject filled in). They stay hidden until it's set.
-- Proof: there are no client results on the page. The section describes the pilot readout instead.
-  Once a client agrees, swap in real case studies (views, CPM, retention, days).
+- Proof describes what the pilot readout contains. Swap in real client results once you have permission.
 - A privacy page, if you start collecting data on the site. The footer link was removed because there was no page.
 
 ### Sample data and examples

@@ -1,16 +1,7 @@
 /* Booking link used by every "Book a pilot" and "Book a call" button.
    Paste your Calendly, Cal.com or similar URL here. While it's empty,
    the buttons jump to the final call-to-action section. */
-const BOOKING_URL = '';
-
-/* Email for "Contact" and the creator "Apply" links. While it's empty those
-   links are hidden so the page never shows a dead link. */
-const CONTACT_EMAIL = '';
-
-document.querySelectorAll('[data-contact]').forEach((a) => {
-  if (CONTACT_EMAIL) a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(a.dataset.contact)}`;
-  else (a.closest('.hero__note') || a).hidden = true;
-});
+const BOOKING_URL = 'https://calendly.com/david_george25/sunbeam-health-pilot-call';
 
 if (BOOKING_URL) {
   document.querySelectorAll('[data-book]').forEach((a) => {
