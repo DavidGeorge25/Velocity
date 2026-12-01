@@ -1,4 +1,6 @@
-# Sigilia
+# Velocity
+
+Domain: velocityugc.com
 
 UGC that actually gets views, without the agency bloat. We script, film, edit and post
 high-volume UGC for consumer apps.
@@ -18,14 +20,38 @@ Then open http://localhost:4321.
 
 Deploy by pointing Vercel, Netlify or Cloudflare Pages at the repo root.
 
+### The message
+
+Creators just record. Coaches just coach. Our system handles everything else.
+That cuts the agency bloat, so brands get more views for less.
+
+- **Creators** only record. We edit in-house, warm up every account and scroll in the
+  brand's niche daily, so creators never juggle accounts that go stale, get shadowbanned
+  or reach the wrong audience.
+- **The system** tracks every video and decides what each creator films next.
+- **Coaches** coach 1-on-1. The system watches uploads and sends back reshoots, so coaches
+  aren't copy-pasting feedback into Discord.
+
+### The 12 variables (spec for the system)
+
+The page promises these, so the system needs to track them per video:
+
+- What we test (inputs): hook, format, length, posting time.
+- What we measure (outputs): 3-second hold rate, average watch time, completion rate,
+  drop-off second (where the retention curve breaks), CPM, shares and saves per 1,000 views,
+  link clicks per 1,000 views, audience match (share of viewers in the target niche).
+
 ### Page order
 
-Hero, Why we're different (4 pillars), The problem with agencies, How it works,
-example video wall, Reporting, Pricing (2-week pilot, then monthly retainer), Proof, Book a call.
+Hero, Agency vs Velocity, How we work (creators, system, coaches), Our system
+(12 variables + dashboard), custom quote with Get a quote and Text us.
 
 ### Copy rules
 
-- Keep posting simple: "we post". Don't describe the accounts videos go out on, and never imply fake engagement.
+- No prices anywhere on the page. We give custom quotes that beat agency pricing; that's the hook.
+- We're custom: no set volumes or turnaround times in the copy.
+- Accounts: say we warm them up and keep them in the brand's niche. Never say "managed accounts",
+  never mention how many accounts we run, and never imply fake engagement (no bots, no bought views).
 - No client results on the page until clients have signed off on them.
 - Never mention creator pay or that creators are paid less.
 - We track views, CPM, retention and clicks. Never claim we guarantee conversions.
@@ -33,30 +59,18 @@ example video wall, Reporting, Pricing (2-week pilot, then monthly retainer), Pr
   `<span class="ph">[...]</span>` (yellow dashed box) so it can't ship by accident.
 - No em dashes in copy.
 
-### Numbers on the page (first pass, change freely)
-
-These are offer terms, not track-record claims. Keep them consistent with each other:
-
-- Pilot: $1,500 fixed, 2 weeks, 30 videos, 100,000 view minimum. Miss it and we keep posting for free until it's hit.
-- Retainer: $2,500 a month, 60 videos a month, month to month, cancel anytime.
-- 15 videos a week per brand (30 in the 2-week pilot, 60 a month on retainer).
-- 7 days from brief to first post (numbers band and the Problem section).
-- Dashboard refreshed daily.
-
 ### Contact
 
-- Booking: `BOOKING_URL` in `main.js` (Calendly). Every "Book a pilot" and "Book a call" button opens it in a new tab.
-- Text: 647 862 9699, linked with `sms:+16478629699` in the hero note (creators), the final section and the footer.
+- Booking: `BOOKING_URL` in `main.js` (Calendly). Every "Get a quote" button opens it in a new tab.
+- Text: 647 862 9699, linked with `sms:+16478629699` in the hero note (creators), the closing section and the footer.
   Search `index.html` for `sms:` to change it.
 
 ### Still to add
 
-- Proof describes what the pilot readout contains. Swap in real client results once you have permission.
-- A privacy page, if you start collecting data on the site. The footer link was removed because there was no page.
+- A privacy page, if you start collecting data on the site.
 
 ### Sample data and examples
 
-The hero demo card and the Reporting dashboard show sample numbers, badged "Example" or "Sample data".
+The hero demo card and the system dashboard show sample numbers, badged "Example" or "Sample data".
 Replace them with real campaign numbers when you have them, or keep the badges.
-The video tiles are CSS-drawn examples tagged "Example", and the wall says they are not client work.
-Swap in real clips (with permission) once you have them.
+The floating video tiles in the hero are CSS-drawn examples tagged "Example".

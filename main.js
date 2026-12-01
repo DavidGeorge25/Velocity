@@ -1,6 +1,4 @@
-/* Booking link used by every "Book a pilot" and "Book a call" button.
-   Paste your Calendly, Cal.com or similar URL here. While it's empty,
-   the buttons jump to the final call-to-action section. */
+/* Booking link used by every "Get a quote" button (opens in a new tab). */
 const BOOKING_URL = 'https://calendly.com/david_george25/sunbeam-health-pilot-call';
 
 if (BOOKING_URL) {
@@ -71,23 +69,7 @@ if (reduce || !('IntersectionObserver' in window)) {
 }
 
 /* ── Marquees: duplicate contents so the loop is seamless ── */
-document.querySelectorAll('[data-marquee], [data-wall]').forEach((el) => { el.innerHTML += el.innerHTML; });
-
-/* ── Statement: words fill in as you scroll through it ── */
-const fill = document.querySelector('[data-fill]');
-if (fill) {
-  const fillWords = splitWords(fill, 'fw');
-  fillWords.forEach((w) => { if (/^views/.test(w.textContent)) w.classList.add('key'); });
-  const updateFill = () => {
-    const r = fill.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-    const n = Math.round(p * fillWords.length);
-    fillWords.forEach((w, i) => w.classList.toggle('on', i < n));
-  };
-  if (reduce) fillWords.forEach((w) => w.classList.add('on'));
-  else { updateFill(); window.addEventListener('scroll', updateFill, { passive: true }); }
-}
+document.querySelectorAll('[data-marquee]').forEach((el) => { el.innerHTML += el.innerHTML; });
 
 /* ── Hero stage: eased 3D tilt toward the cursor + per-layer scroll parallax.
       The loop only runs while the stage is on screen. ── */
