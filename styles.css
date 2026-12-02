@@ -294,7 +294,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ───────── Sections ───────── */
 .section { padding: 150px 0; }
 .section__head { max-width: 760px; }
-h2 { margin-top: 18px; font-weight: 500; font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.045em; }
+h2 { margin-top: 18px; font-weight: 500; font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.045em;  text-wrap: balance;}
 .lead { margin-top: 22px; font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 520px; }
 
 /* Spotlight hover */
@@ -436,6 +436,14 @@ h2 { margin-top: 18px; font-weight: 500; font-size: clamp(36px, 5vw, 60px); line
 .section--panel .tile { border: 0; }
 .section--panel .tile::before { background: rgba(255,255,255,.3); }
 .section--panel .tile::after { border-left-color: #fff; }
+
+/* ───────── Founder story ───────── */
+.story .wrap > h2 { max-width: 760px; }
+.story__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 48px; }
+.story__col { padding: 30px 32px 32px; border-radius: 24px; border: 1px solid var(--line); background: rgba(255,255,255,.55); }
+.story__k { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--seal); }
+.story__col p:not(.story__k) { margin-top: 12px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.story__end { text-wrap: pretty; margin-top: 40px; max-width: 780px; font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; line-height: 1.3; letter-spacing: -0.025em; }
 
 /* ───────── Agency vs Velocity: compare ───────── */
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 88px; }
@@ -579,6 +587,7 @@ h2 { margin-top: 18px; font-weight: 500; font-size: clamp(36px, 5vw, 60px); line
 
 /* ───────── Responsive ───────── */
 @media (max-width: 960px) {
+  .story__cols { grid-template-columns: minmax(0, 1fr); }
   .nav__links { display: none; }
   .nav__pill, .nav.is-scrolled .nav__pill { width: min(440px, calc(100% - 24px)); }
   @keyframes bubble { 0% { width: 54px; padding: 0 15px; opacity: 0; transform: translateY(-30px) scale(.4); } 30% { width: 54px; padding: 0 15px; opacity: 1; transform: scale(1.08); } 42% { width: 54px; padding: 0 15px; transform: scale(1); } 100% { width: min(440px, calc(100% - 24px)); } }
@@ -590,6 +599,7 @@ h2 { margin-top: 18px; font-weight: 500; font-size: clamp(36px, 5vw, 60px); line
   .bento { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
 }
 @media (max-width: 760px) {
+  .story__col { padding: 24px; }
   .wrap { padding-left: 20px; padding-right: 20px; }
   .aura span { animation: none; }
   .hero { padding-top: 132px; }

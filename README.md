@@ -22,6 +22,9 @@ Deploy by pointing Vercel, Netlify or Cloudflare Pages at the repo root.
 
 ### The message
 
+We've been on both sides: creators juggling accounts and getting copy-pasted feedback, and a startup
+paying an agency for videos nobody could explain. The page says that up front, in plain words.
+
 Creators just record. Coaches just coach. Our system handles everything else.
 That cuts the agency bloat, so brands get more views for less.
 
@@ -43,7 +46,7 @@ The page promises these, so the system needs to track them per video:
 
 ### Page order
 
-Hero, Agency vs Velocity, How we work (creators, system, coaches), Our system
+Hero, Our story (creator side and startup side), Agency vs Velocity, How we work (creators, system, coaches), Our system
 (12 variables + dashboard), custom quote with Get a quote and Text us.
 
 ### Copy rules
